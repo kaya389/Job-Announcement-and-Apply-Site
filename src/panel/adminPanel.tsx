@@ -102,50 +102,37 @@ export function AdminPanel(){
     }
 
     return(
-        <div
-            className='admin-panel-main'
-        >
-            <button
-                onClick={()=>{
+        <div className='admin-panel-main'>
+            <button onClick={()=>{
                     setAddJobScreen(true);
-                }}
-            >
+                }}>
                 Add new Job?
             </button>
             {addJobScreen &&
-                <div
-                    
-                >
-                <div
-                    style={{
-                        marginBottom: '100px'
-                    }}
-                >
-                    <div>
-                        <p>add image</p>
+                <div className="add-job-form">
+                <div style={{marginBottom: '100px'}}>
+                    <div className="form-section">
+                        <p className="form-section-title">Add Image</p>
                         <input 
                             type="file" 
                             accept="image/*"
                             onChange={handleImageAdd}
                         />
                     </div>
-                    <div>
+                    <div className="form-section">
                         <input
                             type="text"
                             onChange = {(e)=>setNewItem({...newItem, title: e.target.value})}
-                            style={{width: '300px'}}
                             placeholder="enter title of job"
                         />
                         <input
                             type="text"
                             onChange = {(e)=>setNewItem({...newItem, description: e.target.value})}
-                            style={{width: '300px'}}
                             placeholder="enter description of job"
                         />
                         <input
                             type="text"
                             onChange = {(e)=>setNewItem({...newItem, salary: Number(e.target.value)})}
-                            style={{width: '300px'}}
                             placeholder="enter salary of job"
                         />
                     </div>
@@ -161,18 +148,8 @@ export function AdminPanel(){
                 </div>
             }
             {jobsList.map((item, index)=>(
-                <div
-                    key = {index}
-                >
-                    <p>--------------------------------------</p>
-                    <div
-                        style={{
-                            display: 'flex',
-                            flexDirection: 'row',
-                            justifyContent: 'center',
-                            alignItems: 'center'
-                        }}
-                    >
+                <div key={index} className="job-item">
+                    <div className="job-item-title">
                         <h3>
                             <input
                                 defaultValue={item.title}
@@ -191,42 +168,28 @@ export function AdminPanel(){
                             update title
                         </button>
                     </div>
-                    <div>
-                        <div
-                            style={{
-                                display: 'flex',
-                                flexDirection: 'column',
-                                justifyContent: 'center',
-                                alignItems: 'center'
-                            }}
-                        >
-                            <img 
-                                className='photo'
-                                src={item.base64Image}
+                    <div className="job-item-image-container">
+                        <img 
+                            className='photo'
+                            src={item.base64Image}
+                        />
+                        <div style={{display: 'flex', gap: '10px', flexWrap: 'wrap', justifyContent: 'center'}}>
+                            <input 
+                                type="file" 
+                                accept="image/*"
+                                onChange={handleImageAdd}
                             />
-                            <div
-                                style={{
-                                    display: 'flex',
-                                    flexDirection: 'row',
-                                    justifyContent: 'center',
-                                    alignItems: 'center'
+                            <button
+                                onClick={()=>{
+                                    const fullUpdatedData = {...item, base64Image: newItem.base64Image}
+                                    handleUpdateJobs(item.id, fullUpdatedData);
                                 }}
                             >
-                                <input 
-                                    type="file" 
-                                    accept="image/*"
-                                    onChange={handleImageAdd}
-                                />
-                                <button
-                                    onClick={()=>{
-                                        const fullUpdatedData = {...item, base64Image: newItem.base64Image}
-                                        handleUpdateJobs(item.id, fullUpdatedData);
-                                    }}
-                                >
-                                    update image
-                                </button>
-                            </div>
+                                update image
+                            </button>
                         </div>
+                    </div>
+                    <div className="job-item-fields">
                         <div>
                             <input
                                 defaultValue={item.description}
@@ -243,6 +206,8 @@ export function AdminPanel(){
                             >
                                 update description
                             </button>
+                        </div>
+                        <div>
                             <input
                                 defaultValue={item.salary}
                                 onChange={(text)=>{
@@ -259,37 +224,27 @@ export function AdminPanel(){
                                 update salary
                             </button>
                         </div>
-                        <div>
-                            <button
-                                onClick={async ()=>{
-                                    await handleDeleteJob(item.id);
-                                }}
-                            >
-                                delete this job announcement
-                            </button>
-                            <div
-                                style={{
-                                    display: 'flex',
-                                    flexDirection: 'row',
-                                    justifyContent: 'center',
-                                    alignItems: 'center'
-                                }}
-                            >
-                                <button
-                                    onClick={async()=>{
-                                        await handleUpdateJobs(item.id, {...item, isActive: !item.isActive});
-                                    }}
-                                    style={{
-                                        backgroundColor: item.isActive ? 'green' : 'red'
-                                    }}
-                                >
-                                    it's {item.isActive ? 'on list' : 'unlisted'}
-                                </button>
-                                <p>you can activate it again</p>
-                            </div>
-                            <p>--------------------------------------</p>
-                        </div>
                     </div>
+                    <div className="job-item-actions">
+                        <button
+                            onClick={async ()=>{
+                                await handleDeleteJob(item.id);
+                            }}
+                        >
+                            delete this job
+                        </button>
+                        <button
+                            onClick={async()=>{
+                                await handleUpdateJobs(item.id, {...item, isActive: !item.isActive});
+                            }}
+                            style={{
+                                backgroundColor: item.isActive ? '#64c8ff' : '#ff6b6b'
+                            }}
+                        >
+                            {item.isActive ? 'Active' : 'Inactive'}
+                        </button>
+                    </div>
+                    <hr className="job-divider" />
                 </div>
             ))}
         </div>

@@ -4,6 +4,8 @@ import {api} from '../../services/_api';
 
 import type {jobs} from '../panel/jobsInterface';
 
+import './jobs.css';
+
 export function Jobs(){
     const [jobsList, setJobsList] = useState<jobs[]>([]);
 
@@ -48,14 +50,15 @@ export function Jobs(){
     };
 
     return(
-        <div>
+        <div className="jobs-container">
             {jobsList
                 .filter(item=>item.isActive === true)
                 .map((item, index)=>(
                 <div
                     key = {index}
+                    className="job-card"
                 >
-                    <p>--------------------------------------</p>
+                    <hr className="job-divider" />
                     <div
                         style={{
                             display: 'flex',
@@ -64,12 +67,12 @@ export function Jobs(){
                             alignItems: 'center'
                         }}
                     >
-                        <h3>
+                        <h3 className="job-title">
                             {item.title}
                         </h3>
                         
                     </div>
-                    <div>
+                    <div className="job-image-container">
                         <div
                             style={{
                                 display: 'flex',
@@ -83,27 +86,19 @@ export function Jobs(){
                                 src={item.base64Image}
                             />
                         </div>
-                        <div>
-                            <p>{item.description}</p>
-                            <p>{item.salary ? `$${item.salary}/M` : ''}</p>
-                        </div>
-                        <div
-                            style={{
-                                display: 'flex',
-                                flexDirection: 'row',
-                                justifyContent: 'center',
-                                alignItems: 'center'
-                            }}
-                        >
-                            <input type="file" accept=".pdf" onChange={handlePdfUpload} />
-                            <p>{`<----- upload your pdf and`} </p>
-                            <button>
-                                {`apply!`}
-                            </button>
-                            
-                        </div>
-                        <p>--------------------------------------</p>
                     </div>
+                    <div className="job-description">
+                        <p>{item.description}</p>
+                        {item.salary && <p className="job-salary">${item.salary}/M</p>}
+                    </div>
+                    <div className="job-actions">
+                        <input type="file" accept=".pdf" onChange={handlePdfUpload} />
+                        <p>{`upload your pdf and`} </p>
+                        <button>
+                            {`apply!`}
+                        </button>
+                    </div>
+                    <hr className="job-divider" />
                 </div>
             ))}
         </div>

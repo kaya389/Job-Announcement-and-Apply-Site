@@ -3,15 +3,16 @@
     width: 100%;
     height: 80px;
     z-index: 999;
-    box-shadow: 0 4px 10px rgba(70,142,172,255);
-    height: 80px;
-    color: black;
-    font-family: "Science Gothic", sans-serif;
-    background-color: #c0c1c5;
+    background: rgba(26, 26, 31, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
     display: flex;
     padding-right: 10px;
     top: 0;
-    right: 0px;
+    right: 0;
+    animation: slideInDown 0.6s ease-out;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
 }
 
 .nav{
@@ -29,6 +30,13 @@
 
 .logo{
     height: 60px;
+    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.3));
+    transition: all 0.3s ease;
+    animation: fadeIn 0.8s ease-out 0.1s backwards;
+}
+
+.logo:hover {
+    filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.6)) scale(1.05);
 }
 
 .snum{
@@ -39,15 +47,28 @@
 }
 
 .link{
-    color: black;
+    color: rgba(255, 255, 255, 0.95);
     text-decoration: none;
+    font-weight: 600;
+    font-size: 1.1em;
+    padding: 8px 16px;
+    border-radius: 8px;
+    position: relative;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    background: linear-gradient(135deg, transparent, rgba(255, 255, 255, 0.05));
+    animation: slideInDown 0.6s ease-out 0.15s backwards;
 }
+
 .link:visited{
-    color: black;
+    color: rgba(255, 255, 255, 0.95);
 }
+
 .link:hover{
     text-decoration: none;
-    color: rgb(233, 94, 7);
+    background: rgba(255, 255, 255, 0.12);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(255, 255, 255, 0.2);
+    color: #ffffff;
 }
 
 .golgelik{

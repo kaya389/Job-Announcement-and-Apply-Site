@@ -3,6 +3,8 @@ import {useNavigate} from 'react-router-dom';
 
 import {api} from '../../services/_api';
 
+import './panel.css';
+
 export function Panel(){
     const navigate = useNavigate();
 
@@ -38,32 +40,37 @@ export function Panel(){
 
     return(
         <div className="panel">
-            <button
-                style={{display: isVisible ? 'flex' : 'none'}}
-                onClick={async ()=>{
-                    await handleSendCode();
-                }}
-            >
-                send me a code to my mail
-            </button>
-            <div
-                style={{display: isVisible ? 'none' : 'flex'}}
-            >
-                <input
-                    type="text"
-                    value={inputCode}
-                    onChange = {(e)=>setInputCode(e.target.value)}
-                    style={{width: '300px'}}
-                    placeholder="enter the value at your mail, you have 3 minutes"
-                />
-                <button
-                    onClick={async ()=>{
-                        await handleVerify();
-                    }}
-                >
-                    Try to login
-                </button>
-            </div>
+            {isVisible ? (
+                <div className="panel-form">
+                    <h2>Admin Access</h2>
+                    <p className="panel-description">Request a verification code to your email</p>
+                    <button
+                        onClick={async ()=>{
+                            await handleSendCode();
+                        }}
+                    >
+                        Send me a code to my mail
+                    </button>
+                </div>
+            ) : (
+                <div className="panel-form">
+                    <h2>Verify Code</h2>
+                    <p className="panel-description">Enter the code we sent to your mail (3 minute limit)</p>
+                    <input
+                        type="text"
+                        value={inputCode}
+                        onChange = {(e)=>setInputCode(e.target.value)}
+                        placeholder="Enter verification code"
+                    />
+                    <button
+                        onClick={async ()=>{
+                            await handleVerify();
+                        }}
+                    >
+                        Try to Login
+                    </button>
+                </div>
+            )}
         </div>
     );
 }

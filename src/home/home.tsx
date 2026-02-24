@@ -1,6 +1,15 @@
 import aboutUsPhoto from '../assets/about-us-photo.jpg';
+import carousel1 from '../assets/carousel-1.jpg';
+import carousel2 from '../assets/carousel-2.jpg';
+import service1 from '../assets/service-1.jpg';
+import service2 from '../assets/service-2.jpg';
+import service3 from '../assets/service-3.jpg';
+import { Carousel } from '../components/Carousel';
+import './home.css';
 
 export function Home(){
+    const carouselImages = [carousel1, carousel2];
+
     return(
         <>
         <div className='about-us'>
@@ -28,6 +37,61 @@ export function Home(){
                     voluptatem.
                 </p>
             </div>
+
+            {/* Carousel Section */}
+            <Carousel images={carouselImages} autoPlay={true} interval={5000} />
+
+            {/* Company Statistics Section */}
+            <div className="stats-section">
+                <h2>Şirketimizin Başarıları</h2>
+                <div className="stats-grid">
+                    <div className="stat-card">
+                        <div className="stat-number">15+</div>
+                        <div className="stat-label">Yılların Deneyimi</div>
+                    </div>
+                    <div className="stat-card">
+                        <div className="stat-number">500+</div>
+                        <div className="stat-label">Tamamlanan Proje</div>
+                    </div>
+                    <div className="stat-card">
+                        <div className="stat-number">1000+</div>
+                        <div className="stat-label">Mutlu Müşteri</div>
+                    </div>
+                    <div className="stat-card">
+                        <div className="stat-number">24/7</div>
+                        <div className="stat-label">Destek Hizmeti</div>
+                    </div>
+                </div>
+            </div>
+
+            {/* Services Section */}
+            <div className="services-section">
+                <h2>Sunduğumuz Hizmetler</h2>
+                <div className="services-grid">
+                    <div className="service-card">
+                        <div className="service-image-wrapper">
+                            <img src={service1} alt="Proje Tasarımı" className="service-image" />
+                        </div>
+                        <h3>Proje Tasarımı</h3>
+                        <p>Elektrik proje tasarımı ve danışmanlık hizmetleri sunuyoruz.</p>
+                    </div>
+                    <div className="service-card">
+                        <div className="service-image-wrapper">
+                            <img src={service2} alt="Aydınlatma Çözümleri" className="service-image" />
+                        </div>
+                        <h3>Aydınlatma Çözümleri</h3>
+                        <p>Modern ve verimli aydınlatma sistemleri kurulumu.</p>
+                    </div>
+                    <div className="service-card">
+                        <div className="service-image-wrapper">
+                            <img src={service3} alt="Bakım Onarım" className="service-image" />
+                        </div>
+                        <h3>Bakım Onarım</h3>
+                        <p>Arıza tespit ve hızlı onarım hizmetleri.</p>
+                    </div>
+                </div>
+            </div>
+
             <h3>
                 Jobs you may be interested
                 <div>
